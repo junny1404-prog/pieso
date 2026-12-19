@@ -43,13 +43,25 @@ nav a,.idx a{transition:opacity .35s ease,color .35s ease}nav a:hover{opacity:.5
 <style>
 .wrap{max-width:1360px;margin:auto;padding:0 44px}
 .intro{display:grid;grid-template-columns:1.5fr 1fr;gap:72px;padding:120px 44px 96px;max-width:1360px;margin:auto}
-.intro p{font-size:clamp(19px,2.2vw,29px);line-height:1.45;letter-spacing:-.01em}
+small{display:block;font:400 11px var(--ss);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.stmt{max-width:1360px;margin:auto;padding:128px 44px 24px;display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:start}
+.stmt small{grid-column:1/-1;margin:0}
+.stmt h2{font:400 clamp(34px,4.8vw,70px)/1.04 var(--ds);letter-spacing:-.01em}
+.stmt p{font-size:clamp(16px,1.35vw,19px);line-height:1.7;color:var(--mute);max-width:560px;padding-top:.6em}
+.intro .copy p{font-size:clamp(15px,1.15vw,17px);line-height:1.75;color:var(--mute);max-width:620px;margin-top:1.1em}
+.intro .copy p.lead{font-size:clamp(20px,2.2vw,29px);line-height:1.4;letter-spacing:-.01em;color:var(--fg);margin-top:0}
+.story{max-width:1360px;margin:auto;padding:24px 44px 120px;display:grid;grid-template-columns:1fr 1.15fr;gap:72px;border-top:1px solid var(--line);margin-top:0;padding-top:96px}
+.story h2{font:400 clamp(30px,3.6vw,52px)/1.06 var(--ds);letter-spacing:-.01em}
+.story .sb p{font-size:clamp(15px,1.15vw,17px);line-height:1.75;color:var(--mute);max-width:580px}.story .sb p+p{margin-top:1.1em}
+.slogan{max-width:1360px;margin:48px auto 0;padding:96px 44px 0;border-top:1px solid var(--line)}
+.slogan p{font:400 clamp(30px,5vw,76px)/1.06 var(--ds);letter-spacing:-.01em;max-width:16ch}
 .idx{list-style:none;padding:0;font-size:13px;border-top:1px solid var(--line);align-self:start}
 .idx li{border-bottom:1px solid var(--line)}.idx a{display:flex;justify-content:space-between;padding:9px 0}.idx span{color:var(--mute)}
-@media (max-width:760px){.intro{grid-template-columns:1fr;gap:32px;padding:64px 22px 52px}.wrap{padding:0 22px}}
+@media (max-width:760px){.intro{grid-template-columns:1fr;gap:32px;padding:64px 22px 52px}.wrap{padding:0 22px}.stmt,.story{grid-template-columns:1fr;gap:24px;padding-inline:22px}.stmt{padding-top:84px}.story{padding-top:64px;padding-bottom:72px}.slogan{padding:64px 22px 0}}
 </style>
-<section class="intro" id="about"><p>PIESO is a wearable cosmetics brand that carries pieces drawn from the sea on the body. The curves of coral, nautilus and mother-of-pearl are cast in silver metal with a pearly lustre, so lip, blush and shadow are worn like jewelry.</p>
-<ul class="idx"><li><a href="#objects"><b style="font-weight:400">The Objects</b><span>00</span></a></li><li><a href="#coral-lip"><b style="font-weight:400">Coral Lip</b><span>01</span></a></li><li><a href="#nacre-cuff"><b style="font-weight:400">Sliding Nacre Cuff</b><span>02</span></a></li><li><a href="#shell-clutch"><b style="font-weight:400">Pearl Shell Clutch</b><span>03</span></a></li><li><a href="#shell-palette"><b style="font-weight:400">Shell Palette</b><span>04</span></a></li><li><a href="#wave-pin"><b style="font-weight:400">Wave Hairpin</b><span>05</span></a></li></ul></section>
+<section class="stmt" id="statement"><small>01</small><h2>What makes your beauty yours?</h2><p>In a world of predefined ideals, beauty is not something to conform to, but something to discover and shape. Every fragment of experience, instinct, and individuality becomes a layer of who we are. As these layers come together, they reveal a radiance that belongs to no one else.</p></section>
+<section class="intro" id="about"><div class="copy"><small>02 &nbsp;About PIESO</small><p class="lead">PIESO, derived from Piece of Ocean, is a beauty and accessories brand that explores individuality through color, texture, and form.</p><p>Inspired by the iridescence of mother-of-pearl, the layered formation of pearls, and the organic shapes of marine life, PIESO translates the ever-changing beauty of the ocean into tangible forms of self-expression.</p><p>Rather than following predefined ideals of beauty, we believe that individuality emerges through the accumulation of personal tastes, experiences, and sensibilities. Through accumulation, transformation, and expansion, PIESO invites each individual to discover their own unique fragments and shape them into a beauty that is entirely their own.</p></div><ul class="idx"><li><a href="#objects"><b style="font-weight:400">The Objects</b><span>00</span></a></li><li><a href="#coral-lip"><b style="font-weight:400">Coral Lip</b><span>01</span></a></li><li><a href="#nacre-cuff"><b style="font-weight:400">Sliding Nacre Cuff</b><span>02</span></a></li><li><a href="#shell-clutch"><b style="font-weight:400">Pearl Shell Clutch</b><span>03</span></a></li><li><a href="#shell-palette"><b style="font-weight:400">Shell Palette</b><span>04</span></a></li><li><a href="#wave-pin"><b style="font-weight:400">Wave Hairpin</b><span>05</span></a></li></ul></section>
+<section class="story" id="story"><div class="st"><small>03 &nbsp;Collection Story</small><h2>Beyond the Boundaries of Beauty</h2></div><div class="sb"><p>Makeup and accessories have traditionally existed as separate forms of self-expression. One brings color, light, and texture to the skin, while the other introduces form and material to the body. Yet both share the same purpose: expressing individuality through beauty.</p><p>In its first collection, PIESO brings these two worlds together, questioning the boundaries between cosmetics and accessories. A sculptural hairpin reveals an eyeliner within, transforming an object of adornment into an instrument of expression. Each object moves beyond its conventional purpose, allowing beauty to be applied, worn, and experienced in multiple ways.</p><p>Inspired by the organic forms and ever-changing surfaces of marine life, the collection embodies the continuous transformation of beauty. By bringing together different forms, functions, and experiences, PIESO expands the possibilities of self-expression, inviting individuals to discover new ways of shaping their own identity.</p></div></section>
 
 <style>
 article{padding:96px 0 48px;border-top:1px solid var(--line)}
@@ -104,11 +116,12 @@ figcaption{font-size:11px;letter-spacing:.14em;color:var(--mute);padding-top:8px
 </main>
 
 <style>
-footer{border-top:1px solid var(--line);margin-top:56px;padding:80px 44px calc(80px + env(safe-area-inset-bottom,0px));max-width:1360px;margin-inline:auto;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:28px;font-size:13px}
+footer{border-top:0;margin-top:0;padding:80px 44px calc(80px + env(safe-area-inset-bottom,0px));max-width:1360px;margin-inline:auto;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:28px;font-size:13px}
 footer .big{display:flex;align-items:flex-end;gap:clamp(14px,3vw,36px);color:var(--fg)}
 footer .big svg:first-child{height:clamp(70px,11vw,150px);aspect-ratio:394/476}footer .big svg:last-child{height:clamp(120px,18vw,240px);aspect-ratio:451/222}
 @media (max-width:760px){footer{padding-inline:22px}}
 </style>
+<section class="slogan"><small>PIESO</small><p>Beauty builds, expands, and endlessly evolves.</p></section>
 <footer id="contact"><div>hello@pieso.kr<br>Seoul, Korea<br><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></div><a class="big" href="#top" aria-label="Pieso"><svg viewBox="0 0 394 476"><use href="#sym"/></svg><svg viewBox="0 0 451 222"><use href="#wm"/></svg></a></footer>
 
 <script>
@@ -116,7 +129,7 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorA
 (function(){var h=document.querySelector('header');
 function s(){h.classList.toggle('sc',scrollY>8)}s();addEventListener('scroll',s,{passive:true});
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var els=document.querySelectorAll('main img[loading=lazy],main .meta,.film>div');
+var els=document.querySelectorAll('main img[loading=lazy],main .meta,.film>div,.stmt>*,.intro .copy,.story>div,.slogan p');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
 els.forEach(function(i){i.classList.add('fade');io.observe(i)});})();
 </script>
