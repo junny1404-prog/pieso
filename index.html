@@ -38,7 +38,7 @@ nav a,.idx a{transition:opacity .35s ease,color .35s ease}nav a:hover{opacity:.5
 @media (max-width:760px){.hero small{left:18px}}
 </style>
 <section class="hero" id="top"><video src="video/hero.mp4" poster="img/hero-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="PIESO campaign film"></video></section>
-<button class="snd" type="button" aria-pressed="false" aria-label="Sound"><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span>Sound</span></button>
+<button class="snd" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5h3.2L11.5 5.6v12.8l-4.8-3.9H3.5z"/><g class="w"><path d="M15 9.2a4 4 0 0 1 0 5.6"/><path d="M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/></g><path class="x" d="M15.2 9.6l5.4 4.8M20.6 9.6l-5.4 4.8"/></svg></button>
 
 <style>
 .wrap{max-width:1360px;margin:auto;padding:0 44px}
@@ -131,18 +131,14 @@ els.forEach(function(i){i.classList.add('fade');io.observe(i)});})();
 b.addEventListener('click',function(e){e.preventDefault();var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'})})})();
 </script>
 <style>
-.snd{position:fixed;left:44px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:12px;background:none;border:0;padding:8px 0;color:#fff;mix-blend-mode:difference;font:400 10px var(--ss);letter-spacing:.28em;text-transform:uppercase;cursor:pointer}
-.snd span{opacity:.9;transition:opacity .4s ease}.snd[aria-pressed=false] span{opacity:.55}.snd:hover span{opacity:1}
-.eq{display:flex;align-items:center;gap:3px;height:16px}
-.eq b{display:block;width:1px;height:100%;background:currentColor;transform:scaleY(.14);transform-origin:center;transition:transform .5s cubic-bezier(.2,.6,.2,1)}
-.snd[aria-pressed=true] .eq b{animation:eq 1.15s ease-in-out infinite}
-.snd[aria-pressed=true] .eq b:nth-child(2){animation-delay:-.35s;animation-duration:.95s}
-.snd[aria-pressed=true] .eq b:nth-child(3){animation-delay:-.7s;animation-duration:1.3s}
-.snd[aria-pressed=true] .eq b:nth-child(4){animation-delay:-.2s;animation-duration:1.05s}
-.snd[aria-pressed=true] .eq b:nth-child(5){animation-delay:-.55s;animation-duration:.85s}
-@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
-.snd:focus-visible{outline:1px solid currentColor;outline-offset:6px}
-@media (prefers-reduced-motion:reduce){.snd[aria-pressed=true] .eq b{animation:none;transform:scaleY(.7)}}
+.snd{position:fixed;left:44px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:20;display:grid;place-items:center;width:40px;height:40px;margin-left:-9px;background:none;border:0;padding:0;color:#fff;mix-blend-mode:difference;cursor:pointer;transition:opacity .35s ease}
+.snd:hover{opacity:.55}.snd:focus-visible{outline:1px solid currentColor;outline-offset:2px;border-radius:50%}
+.snd svg{display:block;overflow:visible}
+.snd .w,.snd .x{transition:opacity .35s ease}
+.snd[aria-pressed=true] .x{opacity:0}.snd[aria-pressed=false] .w{opacity:0}
+.snd[aria-pressed=true] .w path{animation:wv 2.4s ease-in-out infinite}.snd[aria-pressed=true] .w path:nth-child(2){animation-delay:.3s}
+@keyframes wv{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.snd[aria-pressed=true] .w path{animation:none}}
 @media (max-width:640px){.snd{left:22px}}
 </style>
 <script>
