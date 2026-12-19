@@ -137,7 +137,7 @@ b.addEventListener('click',function(e){e.preventDefault();var rm=matchMedia('(pr
 @keyframes wv{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.snd[aria-pressed=true] .w path{animation:none}}
 @media (max-width:640px){.snd{left:22px}}
-.gate{position:fixed;inset:0;z-index:300;background:#0d0d10;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;cursor:pointer;transition:opacity .9s ease}
+.gate{position:fixed;inset:0;z-index:300;background:#0d0d10;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:opacity .9s ease}
 .gate.out{opacity:0;pointer-events:none}
 .gate svg{width:clamp(150px,22vw,260px);height:auto;aspect-ratio:451/222}
 .gate button{background:none;border:0;border-bottom:1px solid currentColor;color:inherit;font:300 15px/1.6 var(--ss);letter-spacing:.08em;padding:0 0 5px;cursor:pointer}
@@ -151,14 +151,14 @@ function off(){v.muted=true;ui()}
 b.addEventListener('click',function(e){e.stopPropagation();touched=true;if(v.muted){want=true;on()}else{want=false;off()}});
 /* try sound right away; browsers may refuse until the first tap/click/key */
 var gate=null;
-function showGate(){if(gate)return;gate=document.createElement('div');gate.className='gate';gate.innerHTML='<svg viewBox="0 0 451 222" aria-hidden="true"><use href="#wm"/></svg><button type="button">Enter</button>';document.body.appendChild(gate);document.documentElement.style.overflow='hidden';gate.querySelector('button').focus({preventScroll:true});
-gate.addEventListener('click',function(){touched=true;want=true;v.currentTime=0;on();gate.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){gate.remove()},900)})}
+function showGate(){if(gate)return;gate=document.createElement('div');gate.className='gate';gate.innerHTML='<svg viewBox="0 0 451 222" aria-hidden="true"><use href="#wm"/></svg>';document.body.appendChild(gate);document.documentElement.style.overflow='hidden';var done=false;function hide(){if(done)return;done=true;gate.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){gate.remove()},900)}setTimeout(hide,1800);
+gate.addEventListener('click',function(){touched=true;want=true;v.currentTime=0;on();hide()})}
 v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play().catch(function(){});ui();showGate()});
 function first(e){if(e&&e.target&&e.target.closest&&e.target.closest('.snd'))return;removeEventListener('pointerdown',first);removeEventListener('keydown',first);removeEventListener('touchend',first);if(!touched&&want&&v.muted)on()}
 
 /* fade the film's sound out while it is off screen */
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){v.volume=es[0].isIntersecting?1:0},{threshold:.15}).observe(v);
-v.addEventListener('volumechange',ui);ui();
+addEventListener('pointerdown',first);addEventListener('keydown',first);addEventListener('touchend',first);v.addEventListener('volumechange',ui);ui();
 })();
 </script>
 <style>
