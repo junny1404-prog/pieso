@@ -416,6 +416,8 @@ article>.row:last-child,article>figure:last-child{margin-bottom:0}
 .rb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:var(--fg);padding:0;z-index:3}
 .rb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.2}.rp{left:8px}.rn{right:8px}
 @media (max-width:760px){.rt{padding:0 22px}.rb{display:none}.rt figure{height:62svh}}
+/* hero fills the viewport */
+@media (min-aspect-ratio:1/1){.hero{aspect-ratio:auto;height:100vh;height:100svh}.hero video{object-fit:cover}}
 </style>
 <script>(function(){var r=document.querySelector('.rt');if(!r)return;
 var kids=[].slice.call(r.children);kids.forEach(function(f){var c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';r.appendChild(c)});
