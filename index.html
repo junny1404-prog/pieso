@@ -67,7 +67,7 @@ small{display:block;font:400 11px var(--ss);letter-spacing:.2em;text-transform:u
 article{padding:96px 0 48px;border-top:1px solid var(--line)}
 .row{display:grid;gap:20px;margin-bottom:20px;align-items:start}
 .r2{grid-template-columns:repeat(2,1fr)}.r3{grid-template-columns:repeat(3,1fr)}.r4{grid-template-columns:repeat(4,1fr)}
-.film{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:80px;align-items:center;padding:96px 0;border-top:1px solid var(--line)}
+.film{display:grid;grid-template-columns:1fr;justify-items:center;padding:96px 0;border-top:1px solid var(--line)}
 .film video{aspect-ratio:9/16;object-fit:cover;max-height:86svh;width:auto;max-width:100%;margin:auto}
 .film h2{font:400 clamp(32px,4.4vw,62px)/1.04 var(--ds);margin:12px 0 20px}.film p{max-width:420px;color:var(--mute)}
 .soon{aspect-ratio:16/9;background:var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:var(--mute);font-size:11px;letter-spacing:.22em}
@@ -75,7 +75,7 @@ article{padding:96px 0 48px;border-top:1px solid var(--line)}
 .hero video{width:100%;height:100%;object-fit:contain;background:#000}
 @media (max-width:760px){.film{grid-template-columns:1fr;gap:26px;padding:44px 0}}
 figure{margin:0 0 20px}.fade{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.6,.2,1)}.fade.in{opacity:1;transform:none}
-.meta{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;padding:36px 0 56px}.meta p{max-width:520px;color:var(--mute)}
+.meta{display:block;padding:36px 0 56px}.meta p{max-width:520px;color:var(--mute)}
 .meta h2{font:400 clamp(30px,3.6vw,52px)/1.04 var(--ds);letter-spacing:-.01em}
 .meta h2 small{display:block;font:400 12px var(--ss);letter-spacing:.08em;color:var(--mute);margin-top:12px}
 dl{font-size:13px;color:var(--mute);display:grid;grid-template-columns:84px 1fr;row-gap:2px;align-content:start}
@@ -87,30 +87,30 @@ figcaption{font-size:11px;letter-spacing:.14em;color:var(--mute);padding-top:8px
 </style>
 <main class="wrap" id="work">
 
-<article id="objects"><div class="split"><img loading="lazy" decoding="async" src="img/n03.webp" width="1500" height="2000" alt="Coral necklace, nacre cuff, ammonite earrings and shell clutch on pale stone"><div class="meta"><h2>The Objects<small>The Line-up</small></h2><p>Coral, nautilus, mother-of-pearl and pearl. The first collection, drawn from the sea.</p><dl><dt>Collection</dt><dd>Ocean Object 01</dd><dt>Material</dt><dd>Pewter, Nacre</dd><dt>Finish</dt><dd>Pearl, Matte silver</dd></dl></div></div></article>
+<article id="objects"><div class="split"><img loading="lazy" decoding="async" src="img/n03.webp" width="1500" height="2000" alt="Coral necklace, nacre cuff, ammonite earrings and shell clutch on pale stone"><div class="meta"><h2>The Objects</h2></div></div></article>
 
 <article id="coral-lip"><figure><img loading="lazy" decoding="async" src="img/n10.webp" width="2000" height="1500" alt="Portrait on the beach wearing the coral branch necklace and ammonite earrings"></figure>
 <div class="row r2"><img loading="lazy" decoding="async" src="img/n06.webp" width="1129" height="2000" alt="Standing in a sea cave wearing the coral necklace"><img loading="lazy" decoding="async" src="img/n09.webp" width="1129" height="2000" alt="Triptych of hands, ring and necklace details"></div>
 <div class="row r2"><img loading="lazy" decoding="async" src="img/p02.webp" width="2000" height="1484" alt="Close portrait by the sea with soft lip gloss"><img loading="lazy" decoding="async" src="img/p01.webp" width="2000" height="1500" alt="Crouching at the water's edge in strong sun"></div>
-<div class="meta"><h2>Coral Lip<small>Coral Reef Lip</small></h2><p>A nautilus-shaped lipstick hangs at the end of a coral-branch necklace. Wear it, then slip it out and apply with a fingertip.</p><dl><dt>Type</dt><dd>Lip</dd><dt>Material</dt><dd>Pewter, Coral</dd><dt>Series</dt><dd>Ocean Object</dd></dl></div></article>
+<div class="meta"><h2>Coral Lip</h2></div></article>
 
 <article id="nacre-cuff"><div class="row r2"><img loading="lazy" decoding="async" src="img/n00.webp" width="1129" height="2000" alt="Hands over mouth showing the nacre cuff and shell rings"><img loading="lazy" decoding="async" src="img/n02.webp" width="1129" height="2000" alt="Standing in shallow water with the nacre cuff raised to her head"></div>
 <div class="row r2"><img loading="lazy" decoding="async" src="img/p06.webp" width="1132" height="2000" alt="Hand with pearl glitter against the sky"><img loading="lazy" decoding="async" src="img/p07.webp" width="1132" height="2000" alt="Raised hand and face covered in glitter under a rainbow"></div>
 <figure><img loading="lazy" decoding="async" src="img/p05.webp" width="2000" height="1500" alt="Legs with iridescent glitter standing on rocks by the sea"></figure>
-<div class="meta"><h2>Sliding Nacre Cuff<small>Sliding Mother-of-Pearl Blush Cuff</small></h2><p>Slide open the mother-of-pearl panel on the rippled silver cuff to reveal the blush. A compact you wear on your wrist.</p><dl><dt>Type</dt><dd>Blush</dd><dt>Material</dt><dd>Pewter, Mother of pearl</dd><dt>Series</dt><dd>Ocean Object</dd></dl></div></article>
+<div class="meta"><h2>Sliding Nacre Cuff</h2></div></article>
 
 <article id="shell-clutch"><div class="row r2"><img loading="lazy" decoding="async" src="img/n04.webp" width="2000" height="1500" alt="Seated on the sand holding a shell by the water"><img loading="lazy" decoding="async" src="img/n07.webp" width="2000" height="1500" alt="Holding a shell up to the camera at the shoreline"></div>
 <div class="row r2"><img loading="lazy" decoding="async" src="img/p13.webp" width="1132" height="2000" alt="Sunset stills of the model on the shore and the waves"><img loading="lazy" decoding="async" src="img/p11.webp" width="1132" height="2000" alt="Lying on the sand with pearl eyeshadow"></div>
 <figure><img loading="lazy" decoding="async" src="img/p12.webp" width="2000" height="1125" alt="Holding a seashell to her ear on the beach"></figure>
-<div class="meta"><h2>Pearl Shell Clutch<small>Shell-shaped clutch</small></h2><p>A shell-shaped clutch with a shimmering pearl finish. Carry it on its chain over the shoulder or hold it in your hand.</p><dl><dt>Type</dt><dd>Bag, Compact</dd><dt>Material</dt><dd>Pewter, Pearl lacquer</dd><dt>Series</dt><dd>Ocean Object</dd></dl></div></article>
+<div class="meta"><h2>Pearl Shell Clutch</h2></div></article>
 
-<section class="film" aria-label="Held in light"><video src="video/held.mp4" poster="img/p04.webp" autoplay muted loop playsinline preload="metadata"></video><div><small style="letter-spacing:.2em;font-size:11px;color:var(--mute)">FILM / 02</small><h2>Held in light.</h2><p>Surfaces that change with the light and the waves. Held, worn, draped, the silver pieces keep showing a different face.</p></div></section>
+<section class="film" aria-label="Held in light"><video src="video/held.mp4" poster="img/p04.webp" autoplay muted loop playsinline preload="metadata"></video></section>
 
 <article id="shell-palette"><div class="row r2"><img loading="lazy" decoding="async" src="img/p15.webp" width="2000" height="1125" alt="Close-up of eyes with pearl shimmer shadow"><img loading="lazy" decoding="async" src="img/p16.webp" width="2000" height="1125" alt="Close-up of eyes with iridescent shadow"></div>
 <div class="row r2"><img loading="lazy" decoding="async" src="img/p19.webp" width="1500" height="2000" alt="Triptych of lilac and pearl eye makeup"><img loading="lazy" decoding="async" src="img/p20.webp" width="1500" height="2000" alt="Triptych of green and lilac iridescent eye makeup"></div>
-<div class="meta"><h2>Shell Palette<small>Pearl Shell Eyeshadow Palette</small></h2><p>An oval shadow palette that carries the iridescence from inside a shell. Add a chain and carry it like a bag.</p><dl><dt>Type</dt><dd>Shadow</dd><dt>Material</dt><dd>Pewter, Iridescent pigment</dd><dt>Series</dt><dd>Ocean Object</dd></dl></div></article>
+<div class="meta"><h2>Shell Palette</h2></div></article>
 
-<article id="wave-pin"><div class="split"><img loading="lazy" decoding="async" src="img/n01.webp" width="1500" height="2000" alt="Crouching in shallow water with the wave hairpin in her hair"><div class="meta"><h2>Wave Hairpin<small>The Wave Pin</small></h2><p>A silver pin that flows like a wave through the hair. Set into an updo, it catches the light of the sea at dusk.</p><dl><dt>Type</dt><dd>Hair</dd><dt>Material</dt><dd>Pewter</dd><dt>Series</dt><dd>Ocean Object</dd></dl></div></div>
+<article id="wave-pin"><div class="split"><img loading="lazy" decoding="async" src="img/n01.webp" width="1500" height="2000" alt="Crouching in shallow water with the wave hairpin in her hair"><div class="meta"><h2>Wave Hairpin</h2></div></div>
 <div class="row r2"><img loading="lazy" decoding="async" src="img/n05.webp" width="1500" height="2000" alt="Back view on the rocks with the hairpin in an updo"><img loading="lazy" decoding="async" src="img/n08.webp" width="1129" height="2000" alt="Seated on the rocks facing the sea, hairpin in her hair"></div>
 <div class="row r3"><img loading="lazy" decoding="async" src="img/p09.webp" width="1132" height="2000" alt="Floating in the water seen from above"><img loading="lazy" decoding="async" src="img/p08.webp" width="1132" height="2000" alt="Face above teal water"><img loading="lazy" decoding="async" src="img/p03.webp" width="1132" height="2000" alt="Collage of sea, face and glittering legs"></div></article>
 </main>
@@ -122,7 +122,7 @@ footer .big svg:first-child{height:clamp(70px,11vw,150px);aspect-ratio:394/476}f
 @media (max-width:760px){footer{padding-inline:22px}}
 </style>
 <section class="slogan"><small>PIESO</small><p>Beauty builds, expands, and endlessly evolves.</p></section>
-<footer id="contact"><div>hello@pieso.kr<br>Seoul, Korea<br><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></div><a class="big" href="#top" aria-label="Pieso"><svg viewBox="0 0 394 476"><use href="#sym"/></svg><svg viewBox="0 0 451 222"><use href="#wm"/></svg></a></footer>
+<footer id="contact"><div><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></div><a class="big" href="#top" aria-label="Pieso"><svg viewBox="0 0 394 476"><use href="#sym"/></svg><svg viewBox="0 0 451 222"><use href="#wm"/></svg></a></footer>
 
 <script>
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause()});
