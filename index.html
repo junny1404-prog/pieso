@@ -408,13 +408,32 @@ article>.row:last-child,article>figure:last-child{margin-bottom:0}
 .pvi .pd{max-width:520px;font-size:15px;line-height:1.6;margin:-20px 0 44px;opacity:.85}
 
 .rl{position:relative;min-height:100svh;display:flex;align-items:center;box-sizing:border-box;padding:clamp(84px,12svh,140px) 0}
-.rt{display:flex;gap:clamp(24px,3vw,48px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:0 44px;width:100%;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.rt{display:flex;gap:clamp(24px,3vw,48px);overflow-x:auto;overflow-y:hidden;padding:0 44px;width:100%;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
 .rt::-webkit-scrollbar{display:none}.rt.dg{cursor:grabbing;scroll-snap-type:none}
-.rt figure{margin:0;flex:none;height:min(66svh,640px);scroll-snap-align:center}
+.rt figure{margin:0;flex:none;height:min(66svh,640px)}
 .rt img{display:block;height:100%;width:auto;-webkit-user-drag:none;user-select:none}
 .rb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:var(--fg);padding:0;z-index:3}
 .rb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.2}.rp{left:8px}.rn{right:8px}
 @media (max-width:760px){.rt{padding:0 22px}.rb{display:none}.rt figure{height:62svh}}
 </style>
-<script>(function(){var r=document.querySelector('.rt');if(!r)return;var st=function(d){r.scrollBy({left:d*Math.max(320,innerWidth*.5),behavior:'smooth'})};document.querySelector('.rp').onclick=function(){st(-1)};document.querySelector('.rn').onclick=function(){st(1)};var dn=0,x0=0,s0=0;r.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dn=1;x0=e.clientX;s0=r.scrollLeft});addEventListener('pointermove',function(e){if(!dn)return;var d=e.clientX-x0;if(Math.abs(d)>3)r.classList.add('dg');r.scrollLeft=s0-d});addEventListener('pointerup',function(){dn=0;r.classList.remove('dg')});r.addEventListener('keydown',function(e){if(e.key==='ArrowRight')st(1);if(e.key==='ArrowLeft')st(-1)})})()</script></body>
+<script>(function(){var r=document.querySelector('.rt');if(!r)return;
+var kids=[].slice.call(r.children);kids.forEach(function(f){var c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';r.appendChild(c)});
+var pos=0,pause=0,vis=true,last=0,sp=38,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var half=function(){return r.children[kids.length].offsetLeft-r.children[0].offsetLeft};
+var hold=function(ms){pause=Math.max(pause,performance.now()+ms)};
+var st=function(d){hold(1400);r.scrollBy({left:d*Math.max(320,innerWidth*.5),behavior:'smooth'})};
+document.querySelector('.rp').onclick=function(){st(-1)};document.querySelector('.rn').onclick=function(){st(1)};
+var dn=0,x0=0,s0=0;
+r.addEventListener('pointerdown',function(e){hold(4000);if(e.pointerType!=='mouse')return;dn=1;x0=e.clientX;s0=r.scrollLeft});
+addEventListener('pointermove',function(e){if(!dn)return;var d=e.clientX-x0;if(Math.abs(d)>3)r.classList.add('dg');r.scrollLeft=s0-d});
+addEventListener('pointerup',function(){dn=0;r.classList.remove('dg');hold(2500)});
+r.addEventListener('wheel',function(){hold(2500)},{passive:true});r.addEventListener('touchstart',function(){hold(4000)},{passive:true});r.addEventListener('touchmove',function(){hold(4000)},{passive:true});
+r.addEventListener('mouseenter',function(){hold(1e9)});r.addEventListener('mouseleave',function(){pause=performance.now()+800});
+r.addEventListener('keydown',function(e){if(e.key==='ArrowRight')st(1);if(e.key==='ArrowLeft')st(-1)});
+if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(r);
+function tick(n){var dt=Math.min(64,n-(last||n));last=n;
+ if(vis&&!rm&&n>pause&&!dn){if(Math.abs(r.scrollLeft-pos)>2)pos=r.scrollLeft;pos+=sp*dt/1000;var h=half();if(pos>=h)pos-=h;r.scrollLeft=pos}else pos=r.scrollLeft;
+ var h2=half();if(r.scrollLeft>=h2&&h2>0&&!dn)r.scrollLeft-=h2;
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick)})()</script></body>
 </html>
