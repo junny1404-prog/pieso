@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PIESO · Wearable Cosmetics</title>
 <meta name="claude:search" content="PIESO brand site: an art-direction style portfolio for an ocean-inspired wearable cosmetics label. Campaign film, then chapters for the coral lip, nacre blush cuff, pearl shell clutch, shell palette and wave hairpin, shown with beach and underwater beauty photography. Product shots are coming soon.">
+<script>
+/* always start at the home screen on first visit and on refresh */
+try{history.scrollRestoration='manual'}catch(e){}
+if(location.hash){history.replaceState(null,'',location.pathname+location.search)}
+addEventListener('pageshow',function(e){if(e.persisted){scrollTo(0,0)}});
+scrollTo(0,0);
+</script>
 <style>
 :root{--bg:#f4f4f6;--fg:#17171a;--mute:#6f6f78;--line:#d9d9de;--head:rgba(244,244,246,.86);--ds:'Negkomis Demo',serif;--ss:'Helvetica Neue',sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111114;--fg:#ececf0;--mute:#8e8e98;--line:#2a2a30;--head:rgba(17,17,20,.86);color-scheme:dark}}
@@ -152,7 +159,7 @@ function off(){v.muted=true;ui()}
 b.addEventListener('click',function(e){e.stopPropagation();touched=true;if(v.muted){want=true;on()}else{want=false;off()}});
 /* try sound right away; browsers may refuse until the first tap/click/key */
 var gate=null;
-function showGate(){if(gate)return;gate=document.createElement('div');gate.className='gate';gate.innerHTML='<svg viewBox="0 0 451 222" aria-hidden="true"><use href="#wm"/></svg>';document.body.appendChild(gate);document.documentElement.style.overflow='hidden';var done=false;function hide(){if(done)return;done=true;gate.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){gate.remove()},900)}setTimeout(hide,1800);
+function showGate(){if(gate)return;gate=document.createElement('div');gate.className='gate';gate.innerHTML='<svg viewBox="0 0 451 222" aria-hidden="true"><use href="#wm"/></svg>';document.body.appendChild(gate);document.documentElement.style.overflow='hidden';var done=false;function hide(){if(done)return;done=true;gate.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){gate.remove()},900)}setTimeout(hide,1500);
 gate.addEventListener('click',function(){touched=true;want=true;v.currentTime=0;on();hide()})}
 v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play().catch(function(){});ui();showGate()});
 function first(e){if(e&&e.target&&e.target.closest&&e.target.closest('.snd'))return;removeEventListener('pointerdown',first);removeEventListener('keydown',first);removeEventListener('touchend',first);if(!touched&&want&&v.muted)on()}
@@ -224,8 +231,7 @@ allv.querySelector('.vx').addEventListener('click',function(){allv.hidden=true;l
 pv.querySelector('.vx').addEventListener('click',function(){closeP(true)});
 addEventListener('keydown',function(e){if(e.key==='Escape'){if(!pv.hidden)closeP(true);else if(!allv.hidden){allv.hidden=true;lock()}}});
 addEventListener('popstate',function(){var k=idx();if(k>=0)open(k,false);else{pv.hidden=true;lock()}});
-setTimeout(function(){go(4);setTimeout(act,50)},300);var k=idx();if(k>=0)open(k,false);
-})();
+setTimeout(function(){go(4);setTimeout(act,50)},300);})();
 </script>
 <script>
 (function(){var pad=70;function tgt(h){return document.getElementById(h.slice(1))}
