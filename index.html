@@ -27,7 +27,7 @@ nav{display:flex;gap:24px;font-size:13px;font-weight:400;letter-spacing:.05em}
 nav a,.idx a{transition:opacity .35s ease,color .35s ease}nav a:hover{opacity:.55}.idx a:hover{color:var(--mute)}
 @media (max-width:640px){header{padding-inline:22px}nav{gap:14px;font-size:12px}.logo svg{height:34px;width:69px}}
 </style>
-<header><a class="logo" href="#top" aria-label="Pieso"><svg viewBox="0 0 451 222"><use href="#wm"/></svg></a><nav><a href="#statement">Lookbook</a><a href="#about">About</a><a href="#objects">Objects</a><a href="https://www.instagram.com/pieso_oo?lqvp=ejgydm1mamVucW85&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a></nav></header>
+<header><a class="logo" href="#top" aria-label="Pieso"><svg viewBox="0 0 451 222"><use href="#wm"/></svg></a><nav><a href="#statement">Lookbook</a><a href="#about">About</a><a href="#story">Story</a><a href="#objects">Objects</a><a href="https://www.instagram.com/pieso_oo?lqvp=ejgydm1mamVucW85&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a></nav></header>
 
 <style>
 .hero{position:relative;margin-top:0;aspect-ratio:1936/1080;width:100%;overflow:hidden;background:var(--line)}
@@ -141,6 +141,7 @@ b.addEventListener('click',function(e){e.preventDefault();var rm=matchMedia('(pr
 .gate.out{opacity:0;pointer-events:none}
 .gate svg{width:clamp(150px,22vw,260px);height:auto;aspect-ratio:451/222}
 .gate button{background:none;border:0;border-bottom:1px solid currentColor;color:inherit;font:300 15px/1.6 var(--ss);letter-spacing:.08em;padding:0 0 5px;cursor:pointer}
+#statement{scroll-margin-top:-70px}
 </style>
 <script>
 (function(){var v=document.querySelector('.hero video'),b=document.querySelector('.snd');if(!v||!b)return;
@@ -225,6 +226,12 @@ addEventListener('keydown',function(e){if(e.key==='Escape'){if(!pv.hidden)closeP
 addEventListener('popstate',function(){var k=idx();if(k>=0)open(k,false);else{pv.hidden=true;lock()}});
 setTimeout(function(){go(4);setTimeout(act,50)},300);var k=idx();if(k>=0)open(k,false);
 })();
+</script>
+<script>
+(function(){var pad=70;function tgt(h){return document.getElementById(h.slice(1))}
+function fix(el,off){var y=el.getBoundingClientRect().top-off;if(Math.abs(y)>4)window.scrollBy({top:y,behavior:'auto'})}
+document.querySelectorAll('header nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var el=tgt(a.getAttribute('href'));if(!el)return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));
+var off=el.id==='statement'?0:pad;el.scrollIntoView({behavior:'smooth'});[900,1800,3000].forEach(function(ms){setTimeout(function(){fix(el,off)},ms)})})})})();
 </script>
 </body>
 </html>
