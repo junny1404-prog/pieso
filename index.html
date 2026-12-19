@@ -34,7 +34,7 @@ nav{display:flex;gap:24px;font-size:13px;font-weight:400;letter-spacing:.05em}
 nav a,.idx a{transition:opacity .35s ease,color .35s ease}nav a:hover{opacity:.55}.idx a:hover{color:var(--mute)}
 @media (max-width:640px){header{padding-inline:22px}nav{gap:14px;font-size:12px}.logo svg{height:34px;width:69px}}
 </style>
-<header><a class="logo" href="#top" aria-label="Pieso"><svg viewBox="0 0 451 222"><use href="#wm"/></svg></a><nav><a href="#statement">Lookbook</a><a href="#about">About</a><a href="#story">Story</a><a href="#objects">Objects</a><a href="https://www.instagram.com/pieso_oo?lqvp=ejgydm1mamVucW85&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a></nav></header>
+<header><a class="logo" href="#top" aria-label="Pieso"><svg viewBox="0 0 451 222"><use href="#wm"/></svg></a><nav><a href="#statement">Lookbook</a><div class="dd"><a class="ddp" href="#about" aria-haspopup="true" aria-expanded="false">About</a><div class="sub"><a href="#about">About</a><a href="#story">Story</a><a href="#brand">Brand System</a></div></div><a href="#objects">Objects</a><a href="https://www.instagram.com/pieso_oo?lqvp=ejgydm1mamVucW85&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a></nav></header>
 
 <style>
 .hero{position:relative;margin-top:0;aspect-ratio:1936/1080;width:100%;overflow:hidden;background:var(--line)}
@@ -112,6 +112,7 @@ figure.big{margin:0}.duo{display:grid;grid-template-columns:5fr 3fr;gap:20px;ali
 <figure><img loading="lazy" decoding="async" src="img/p05.webp" width="2000" height="1500" alt="Legs with iridescent glitter standing on rocks by the sea"></figure>
 </article></div>
 <section class="story" id="story"><div class="st"><small>03&ensp;Collection Story</small><h2>Beyond the Boundaries of Beauty</h2></div><div class="sb"><p>Makeup and accessories have traditionally existed as separate forms of self-expression. One brings color, light, and texture to the skin, while the other introduces form and material to the body. Yet both share the same purpose: expressing individuality through beauty.</p><p>In its first collection, PIESO brings these two worlds together, questioning the boundaries between cosmetics and accessories. A sculptural hairpin reveals an eyeliner within, transforming an object of adornment into an instrument of expression. Each object moves beyond its conventional purpose, allowing beauty to be applied, worn, and experienced in multiple ways.</p><p>Inspired by the organic forms and ever-changing surfaces of marine life, the collection embodies the continuous transformation of beauty. By bringing together different forms, functions, and experiences, PIESO expands the possibilities of self-expression, inviting individuals to discover new ways of shaping their own identity.</p></div></section>
+<section class="brand" id="brand"><small>04&ensp;Brand System</small><div class="bg2"><div class="bc"><div class="bb"><svg viewBox="0 0 451 222" aria-label="Pieso wordmark"><use href="#wm"/></svg></div><small>Logo</small></div><div class="bc"><div class="bb"><svg class="bs" viewBox="0 0 394 476" aria-label="Pieso symbol"><use href="#sym"/></svg></div><small>Symbol</small></div><div class="bc"><div class="bb tp"><span style="font-family:var(--ds)">Aa</span></div><small>Negkomis Demo</small></div><div class="bc"><div class="bb tp"><span style="font-family:var(--ss);font-weight:300">Aa</span></div><small>Helvetica Neue</small></div></div></section>
 <div class="wrap"><article id="shell-clutch"><div class="row r2"><img loading="lazy" decoding="async" src="img/n04.webp" width="2000" height="1500" alt="Seated on the sand holding a shell by the water"><img loading="lazy" decoding="async" src="img/n07.webp" width="2000" height="1500" alt="Holding a shell up to the camera at the shoreline"></div>
 <div class="row r2"><img loading="lazy" decoding="async" src="img/p13.webp" width="1132" height="2000" alt="Sunset stills of the model on the shore and the waves"><img loading="lazy" decoding="async" src="img/p11.webp" width="1132" height="2000" alt="Lying on the sand with pearl eyeshadow"></div>
 <figure><img loading="lazy" decoding="async" src="img/p12.webp" width="2000" height="1125" alt="Holding a seashell to her ear on the beach"></figure>
@@ -247,10 +248,15 @@ addEventListener('popstate',function(){var k=idx();if(k>=0)open(k,false);else{pv
 setTimeout(function(){go(4);setTimeout(act,50)},300);})();
 </script>
 <script>
-(function(){var pad=70;function tgt(h){return document.getElementById(h.slice(1))}
-function fix(el,off){var y=el.getBoundingClientRect().top-off;if(Math.abs(y)>4)window.scrollBy({top:y,behavior:'auto'})}
-document.querySelectorAll('header nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var el=tgt(a.getAttribute('href'));if(!el)return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));
-var off=el.id==='statement'?0:pad;el.scrollIntoView({behavior:'smooth'});[900,1800,3000].forEach(function(ms){setTimeout(function(){fix(el,off)},ms)})})})})();
+(function(){var pad=70,dd=document.querySelector('.dd'),pp=document.querySelector('.ddp'),touch=matchMedia('(hover:none)');
+function jump(el){var off=el.id==='statement'?0:pad;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:'instant'})}
+document.querySelectorAll('header nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+if(a===pp&&touch.matches){e.preventDefault();var o=dd.classList.toggle('open');pp.setAttribute('aria-expanded',o);return}
+var el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();
+dd.classList.remove('open');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+history.replaceState(null,'',a.getAttribute('href'));jump(el);setTimeout(function(){var d=el.getBoundingClientRect().top-(el.id==='statement'?0:pad);if(Math.abs(d)>4)jump(el)},500)})});
+document.addEventListener('click',function(e){if(dd&&!dd.contains(e.target))dd.classList.remove('open')});
+})();
 </script>
 <style>
 /* overlays follow the site mood */
@@ -272,8 +278,27 @@ document.querySelectorAll('header a').forEach(function(a){a.addEventListener('cl
 </script>
 <style>
 @media (max-width:480px){header{padding-inline:18px}.logo svg{height:28px;width:57px}nav{gap:11px;font-size:11.5px}nav a{letter-spacing:.02em}}
-@media (max-width:389px){nav a:last-child{display:none}}
+@media (max-width:389px){nav>a:last-child{display:none}}
 </style>
 <style>@media (max-width:400px){footer .big svg:first-child{height:56px}footer .big svg:last-child{height:100px}footer .big{gap:14px}}</style>
+<style>
+/* no orphan words */
+h1,h2,.lead,.slogan p{text-wrap:balance}
+p,figcaption,.gn,.cn{text-wrap:pretty}
+/* About dropdown */
+.dd{position:relative;display:inline-block}
+.sub{position:absolute;right:-8px;top:100%;padding-top:14px;display:flex;flex-direction:column;gap:10px;min-width:max-content;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s;text-align:right}
+.sub a{padding:0 8px;white-space:nowrap}
+.dd:hover .sub,.dd:focus-within .sub,.dd.open .sub{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+/* brand system */
+.brand{max-width:1360px;margin:auto;padding:96px 44px 64px}
+.brand>small{margin-bottom:28px}
+.bg2{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.bc small{margin:12px 0 0}
+.bb{aspect-ratio:4/5;border:1px solid var(--line);display:grid;place-items:center;color:var(--fg)}
+.bb svg{width:62%;height:auto}.bb svg.bs{width:46%}
+.bb.tp span{font-size:clamp(64px,8vw,120px);line-height:1;letter-spacing:var(--ls-display)}
+@media (max-width:760px){.brand{padding:64px 22px 40px}.bg2{grid-template-columns:repeat(2,1fr);gap:14px}}
+</style>
 </body>
 </html>
