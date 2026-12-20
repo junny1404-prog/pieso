@@ -446,11 +446,12 @@ requestAnimationFrame(tick)})()</script><style>/* Publication navigation: retain
 </style><style>@media(min-width:370px) and (max-width:540px){header nav>a:last-child{display:inline}header nav{gap:8px}}
 
 /* Eye editorial pairs: use equal frames and match photographic eye scale. */
-.scr.eye-compare figure{position:relative;overflow:hidden;flex:none;height:var(--h);margin:0}
+.scr.eye-compare figure{position:relative;overflow:hidden;overflow:clip;flex:none;height:var(--h);margin:0}
 .scr.eye-compare-close figure{width:calc(var(--h)*1.860465);aspect-ratio:80/43}
 .scr.eye-compare-triptych figure{width:calc(var(--h)*.75);aspect-ratio:3/4;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:0}
-.eye-strip{position:relative;display:block;min-height:0;overflow:hidden}
+.eye-strip{position:relative;display:block;min-height:0;overflow:hidden;overflow:clip}
 .scr.eye-compare figure img{position:absolute;display:block;width:var(--zoom);height:auto;max-width:none;left:var(--x);top:var(--y)}
+.scr.eye-compare figure img.fade{transform:none!important}
 @media(max-width:760px){
  .scr.eye-compare .in{grid-template-columns:minmax(0,1fr);gap:clamp(18px,5vw,40px)}
  .scr.eye-compare figure,.scr.eye-compare figure:nth-child(even){width:100%;height:auto;margin:0}
